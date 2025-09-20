@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Web App Kriptografi Klasik</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Web App Algoritma Kriptografi Klasik</h1>
+    <p class="subtitle">Caesar · Vigenère · Playfair · Affine · Hill</p>
+
+    <label for="cipher">Pilih Cipher</label>
+    <select id="cipher">
+      <option value="caesar">Caesar Cipher</option>
+      <option value="vigenere">Vigenère Cipher</option>
+      <option value="playfair">Playfair Cipher</option>
+      <option value="affine">Affine Cipher</option>
+      <option value="hill">Hill Cipher (2x2)</option>
+    </select>
+
+    <label for="inputText">Teks (plaintext / ciphertext)</label>
+    <textarea id="inputText" rows="4" placeholder="Masukkan teks..."></textarea>
+
+    <div id="keyArea">
+      <label for="key">Kunci (lihat instruksi tiap cipher)</label>
+      <input id="key" placeholder="mis: 3 untuk Caesar / KEY untuk Vigenere / 5,8,17,3 untuk Hill" />
+    </div>
+
+    <div class="buttons">
+      <button id="encryptBtn">Encrypt</button>
+      <button id="decryptBtn">Decrypt</button>
+      <button id="clearBtn">Clear</button>
+    </div>
+
+    <label for="output">Hasil</label>
+    <textarea id="output" rows="4" readonly placeholder="Hasil akan muncul di sini..."></textarea>
+
+    <details>
+      <summary>Petunjuk singkat per cipher</summary>
+      <ul>
+        <li><b>Caesar:</b> key = angka shift (0-25)</li>
+        <li><b>Vigenere:</b> key = kata huruf (A–Z)</li>
+        <li><b>Playfair:</b> key = kata (J digabung ke I). Otomatis membentuk matriks 5x5.</li>
+        <li><b>Affine:</b> key = dua angka "a,b" (format: a,b). Pastikan gcd(a,26)=1.</li>
+        <li><b>Hill (2x2):</b> key = empat angka "a,b,c,d" (format: a,b,c,d). Matriks [[a,b],[c,d]] harus invertible mod 26.</li>
+      </ul>
+    </details>
+    <p class="note">Hanya huruf A–Z diproses; karakter lain diabaikan. Semua diproses uppercase.</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
